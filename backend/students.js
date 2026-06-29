@@ -3,7 +3,7 @@ const router = express.Router();
 const jwt = require('jsonwebtoken');
 const { Student } = require('./db');
 
-// 1. Simple Token Check Middleware
+// Simple token check middleware
 const checkAuth = (req, res, next) => 
 {
   const authHeader = req.header('Authorization');
@@ -24,10 +24,10 @@ const checkAuth = (req, res, next) =>
   }
 };
 
-// Apply auth check to all routes below
+// Apply auth check to all routes 
 router.use(checkAuth);
 
-// 2. GET Dashboard Statistics
+// get dashboard Stats
 router.get('/dashboard', async (req, res) => 
 {
   try 
@@ -48,7 +48,7 @@ router.get('/dashboard', async (req, res) =>
   }
 });
 
-// 3. GET All Students (Simple Search by Name)
+// Get all Students (search by name)
 router.get('/', async (req, res) => 
 {
   try 
@@ -68,7 +68,7 @@ router.get('/', async (req, res) =>
   }
 });
 
-// 4. POST Add Student
+// Post add student
 router.post('/', async (req, res) => 
 {
   try 
@@ -88,7 +88,7 @@ router.post('/', async (req, res) =>
   }
 });
 
-// 5. PUT Edit Student
+// Put edit student
 router.put('/:id', async (req, res) => 
 {
   try 
@@ -107,7 +107,7 @@ router.put('/:id', async (req, res) =>
   }
 });
 
-// 6. DELETE Student
+// Delete student
 router.delete('/:id', async (req, res) => 
 {
   try 

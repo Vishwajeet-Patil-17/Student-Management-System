@@ -2,12 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { API, Navbar } from './App';
 
 const Students = () => 
-  {
+{
   const [students, setStudents] = useState([]);
   const [search, setSearch] = useState('');
-  const [editingId, setEditingId] = useState(null); // Null = Adding mode, otherwise contains Student ID for Editing
+  const [editingId, setEditingId] = useState(null); // Null = adding mode, otherwise contains Student id for editing
 
-  // 1. Initial Empty Form Template
+  // Initial empty form template
   const initialFormState = 
   {
     name: '',
@@ -22,10 +22,10 @@ const Students = () =>
     status: 'Active'
   };
 
-  // 2. Single Form State Object (replaces 10 individual state hooks)
+  // Single form state object (replaces 10 individual state hooks)
   const [form, setForm] = useState(initialFormState);
 
-  // 3. Load students list from backend
+  // Load students list from backend
   const fetchStudents = async () => 
   {
     try 
@@ -44,18 +44,18 @@ const Students = () =>
     fetchStudents();
   }, []);
 
-  // 4. Update form state dynamically as user types
+  // Update form state as user types
   const handleChange = (e) => 
   {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  // 5. Submit form data (Add or Edit)
+  // Submit form data (add/edit)
   const handleSubmit = async (e) => 
   {
     e.preventDefault();
 
-    // Custom Validation
+    // Custom validation
     if (form.phone.length !== 10) 
     {
       alert('Phone number must be exactly 10 digits');
@@ -66,13 +66,13 @@ const Students = () =>
     {
       if (editingId) 
       {
-        // Edit Mode (PUT Request)
+        // Edit mode (put request)
         await API.put(`/students/${editingId}`, form);
         alert('Student details updated successfully!');
       } 
       else 
       {
-        // Add Mode (POST Request)
+        // Add mode (post request)
         await API.post('/students', form);
         alert('Student registered successfully!');
       }
@@ -86,7 +86,7 @@ const Students = () =>
     }
   };
 
-  // 6. Enter Edit Mode and populate fields
+  // Enter edit mode and populate fields
   const handleEdit = (student) => 
     {
     setEditingId(student._id);
@@ -99,13 +99,13 @@ const Students = () =>
       year: student.year,
       semester: student.semester,
       gender: student.gender,
-      dob: student.dob ? student.dob.split('T')[0] : '', // Format date string for HTML date picker
+      dob: student.dob ? student.dob.split('T')[0] : '', // Format date string for html date picker
       address: student.address,
       status: student.status
     });
   };
 
-  // 7. Delete student record
+  // Delete student record
   const handleDelete = async (id) => 
     {
     if (window.confirm('Are you sure you want to delete this student?')) {
@@ -128,7 +128,7 @@ const Students = () =>
       <div className="container mt-4">
         <h2 className="mb-4">Student Management</h2>
 
-        {/* Search Input */}
+        {/* Search input */}
         <div className="row mb-4">
           <div className="col-md-6">
             <div className="input-group">
@@ -144,10 +144,10 @@ const Students = () =>
           </div>
         </div>
 
-        {/* Split Screen Grid Layout */}
+        {/* Split screen grid layout */}
         <div className="row">
           
-          {/* Left Column: Student List Table */}
+          {/* Left column: student list table */}
           <div className="col-md-8">
             <h4 className="mb-3">Student List</h4>
             <table className="table table-bordered table-striped align-middle">
@@ -189,7 +189,7 @@ const Students = () =>
             </table>
           </div>
 
-          {/* Right Column: Add / Edit Form Side-Panel */}
+          {/* Right column: add/edit form side panel */}
           <div className="col-md-4">
             <div className="border p-3 rounded bg-light">
               <h4 className="mb-3">{editingId ? 'Edit Student' : 'Add Student'}</h4>

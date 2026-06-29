@@ -3,7 +3,7 @@ const cors = require('cors');
 
 require('dotenv').config();
 
-// Initialize Database connection (this automatically seeds the admin too)
+// Initialize database connection (this automatically seeds the admin too)
 require('./db');
 
 const app = express();
@@ -16,7 +16,7 @@ app.use(express.json());
 app.use('/api/auth', require('./auth'));
 app.use('/api/students', require('./students'));
 
-// Test Route
+// Test route
 app.get('/', (req, res) => 
 {
   res.send('MERN Student Management System API is running...');

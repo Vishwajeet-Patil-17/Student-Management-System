@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 
-// 1. Connect to MongoDB Atlas
+// Connect to mongodb atlas
 mongoose.connect(process.env.MONGO_URI)
   .then(() => 
   {
@@ -9,7 +9,7 @@ mongoose.connect(process.env.MONGO_URI)
     seedAdmin(); // Run seeder
   }).catch(err => console.error('Database connection error:', err));
 
-// 2. Define Blueprints (Schemas)
+// Define schemas
 const AdminSchema = new mongoose.Schema
 ({
   username: { type: String, required: true, unique: true },
@@ -39,7 +39,7 @@ const StudentSchema = new mongoose.Schema
   status: { type: String, default: 'Active' }
 }, { timestamps: true });
 
-// Pre-save hook to auto-generate studentId (STU1001, STU1002...)
+// Pre save hook to auto generate studentId(STU1001, STU1002...)
 StudentSchema.pre('save', async function () 
 {
   if (!this.studentId) 
@@ -55,7 +55,7 @@ StudentSchema.pre('save', async function ()
 });
 const Student = mongoose.model('Student', StudentSchema);
 
-// 3. Admin Creator Seeder
+// Admin creator seeder
 const seedAdmin = async () => 
   {
   try 

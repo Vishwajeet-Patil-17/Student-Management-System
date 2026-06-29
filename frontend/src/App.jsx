@@ -5,13 +5,13 @@ import Login from './Login';
 import Dashboard from './Dashboard';
 import Students from './Students';
 
-// 1. Central API Configuration
+// Central api configuration
 export const API = axios.create
 ({
   baseURL: 'http://localhost:5000/api'
 });
 
-// Auto-attach JWT Token to every request headers
+// Auto attach jwt token to every request headers
 API.interceptors.request.use((config) => 
 {
   const token = localStorage.getItem('token');
@@ -22,7 +22,7 @@ API.interceptors.request.use((config) =>
   return config;
 });
 
-// 2. Reusable Header Navigation
+// Reusable header navigation
 export const Navbar = () => 
 {
   const navigate = useNavigate();
@@ -47,14 +47,14 @@ export const Navbar = () =>
   );
 };
 
-// 3. Security Router Guard
+// Security router guard
 const ProtectedRoute = ({ children }) => 
 {
   const token = localStorage.getItem('token');
   return token ? children : <Navigate to="/login" replace />;
 };
 
-// 4. Main App Routing
+// Main app routing
 function App() 
 {
   return (

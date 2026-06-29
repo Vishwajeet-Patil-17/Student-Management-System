@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { API, Navbar } from './App';
 
 const Dashboard = () => 
-  {
+{
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -46,7 +46,7 @@ const Dashboard = () =>
       <div className="container">
         <h2 className="mb-4">Dashboard Overview</h2>
         
-        {/* Metric Cards */}
+        {/* Metric cards */}
         <div className="row g-3 mb-4">
           <div className="col-md-3">
             <div className="card p-3 shadow-sm border-start border-primary border-4">
@@ -74,7 +74,7 @@ const Dashboard = () =>
           </div>
         </div>
 
-        {/* Recently Added Table */}
+        {/* Recently added table */}
         <div className="card shadow-sm">
           <div className="card-header bg-white py-3">
             <h5 className="mb-0 fw-bold">Recently Added Students</h5>

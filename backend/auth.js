@@ -4,7 +4,7 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const { Admin } = require('./db');
 
-// Admin Login: POST /api/auth/login
+// Admin login 
 router.post('/login', async (req, res) => 
 {
   try 
@@ -21,7 +21,7 @@ router.post('/login', async (req, res) =>
       return res.status(400).json({ message: 'Invalid username or password' });
     }
 
-    // Sign JWT token
+    // Sign jwt token
     const token = jwt.sign({ id: admin._id }, process.env.JWT_SECRET, { expiresIn: '1d' });
     res.status(200).json({ message: 'Login successful', token });
   } 
@@ -31,7 +31,7 @@ router.post('/login', async (req, res) =>
   }
 });
 
-// Admin Logout
+// Admin logout
 router.post('/logout', (req, res) => 
 {
   res.status(200).json({ message: 'Logged out successfully' });
