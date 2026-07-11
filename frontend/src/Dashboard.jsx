@@ -27,7 +27,7 @@ const Dashboard = () =>
     fetchStats();
   }, []);
 
-  if (loading) 
+  if (loading || !stats) 
     {
     return (
       <>
